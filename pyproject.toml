@@ -24,6 +24,13 @@ assistant = "support_assistant.cli:main"
 dev = ["pytest>=8"]
 # Local Agent Server for Agent Chat UI and LangGraph Studio: uv run --group ui langgraph dev
 ui = ["langgraph-cli[inmem]>=0.4.35"]
+# Extra packages for scripts/l3_measurements.py: uv run --group l3 python scripts/l3_measurements.py
+l3 = ["langchain-classic>=1.0", "langchain-community>=0.4", "langchain-chroma>=1.0"]
+
+[tool.uv]
+# chromadb (group l3) needs onnxruntime, whose newest releases have no wheel for Intel Macs:
+# make the lock pick a version that installs there too.
+required-environments = ["sys_platform == 'darwin' and platform_machine == 'x86_64'"]
 
 [build-system]
 requires = ["hatchling"]
